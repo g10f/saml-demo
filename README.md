@@ -91,7 +91,10 @@ in the image) and `requirements/dev.txt` (local, with pip-tools) are generated f
     .venv/bin/pip-compile requirements/base.in
     .venv/bin/pip-compile requirements/dev.in
 
-Dependabot updates them weekly, the Python base image only within 3.14.x.
+Dependabot proposes updates daily, the Python base image only within 3.14.x. Minor and patch updates are merged when the
+tests pass (`.github/workflows/pull-request.yaml`) and released at night (`release.yaml`, only with the repository
+variable `AUTO_RELEASE=true`, otherwise a dry run). If the build of a nightly
+release fails, start it again: `gh workflow run ci.yaml --ref X.Y.Z`. Major updates are merged by hand.
 
 Tests (they create their own SAML settings and keys with `openssl` and need neither `saml/` nor an
 identity provider):
