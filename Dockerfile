@@ -21,8 +21,9 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # Runtime packages: the libraries of lxml and xmlsec, media-types for the mimetypes module,
 # procps for working in the container. The SAML settings are mounted at /opt/g10f/saml-demo/saml.
+# upgrade: the updates of Debian that the base image does not have yet, see .github/workflows/release.yaml
 RUN set -ex \
-    && apt-get update && apt-get install -y --no-install-recommends libxml2 libxslt1.1 libxmlsec1-openssl media-types procps \
+    && apt-get update --error-on=any && apt-get upgrade -y && apt-get install -y --no-install-recommends libxml2 libxslt1.1 libxmlsec1-openssl media-types procps \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /venv /venv
